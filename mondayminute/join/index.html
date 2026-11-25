@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join on Monday Minute</title>
+  <meta name="description" content="Install the Monday Minute beta and join your friends' group.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0e1a14">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .get { display: inline-block; margin: 4px 0 16px; padding: 12px 20px; border-radius: 10px; border: 1px solid var(--text-dim); font-weight: 700; }
+    .yours { display: none; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-dim); margin: 0 0 8px; }
+    .mine .yours { display: block; }
+    .other h2 { opacity: 0.7; }
+    .code { font-size: 44px; font-weight: 800; letter-spacing: 6px; font-family: ui-monospace, Menlo, monospace; margin: 8px 0 16px; }
+    .small { font-size: 14px; color: var(--text-dim); }
+    button.get { background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="brand">Monday Minute</h1>
+      <p class="tagline">Weekly voice notes with your friends · Beta</p>
+    </header>
+
+    <section class="section" id="invite" hidden>
+      <h2>You're invited to a Monday Minute group</h2>
+      <div class="card">
+        <div class="code" id="code"></div>
+        <button class="get" id="copy" type="button">Copy code</button>
+        <p class="small" id="openline">Already have the app? <a id="open" href="#">Open it</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="lede">
+        Install the beta, then open Monday Minute, sign in, tap <strong>Join with a code</strong> and enter the code.
+      </p>
+    </section>
+
+    <div id="platforms">
+      <section class="section" id="ios">
+        <p class="yours">Your phone</p>
+        <h2>iPhone</h2>
+        <div class="card">
+          <a class="get" href="https://testflight.apple.com/join/hXgzKq9a">Get the iPhone beta</a>
+          <ol>
+            <li>If you don't have it yet, install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> from the App Store.</li>
+            <li>Open <a href="https://testflight.apple.com/join/hXgzKq9a">the Monday Minute beta</a> on your iPhone, tap <strong>Accept</strong>, then <strong>Install</strong>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="android">
+        <p class="yours">Your phone</p>
+        <h2>Android</h2>
+        <div class="card">
+          <a class="get" href="https://play.google.com/apps/internaltest/4700997237294672871">Get the Android beta</a>
+          <ol>
+            <li>First, send your friend the Gmail address you use for Google Play, so they can add you to the beta. The link won't work until they have.</li>
+            <li>On your phone, signed in with that Google account, open <a href="https://play.google.com/apps/internaltest/4700997237294672871">the Monday Minute beta</a>, tap <strong>Become a tester</strong>, then install it from Google Play.</li>
+            <li>Google Play may show the name "com.joebuckley.mondayminute (unreviewed)" while the beta is new. That's us. Once installed it's called Monday Minute.</li>
+          </ol>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      © 2026 StreetCat Creative LLC ·
+      <a href="/mondayminute/privacy.html">Privacy</a> ·
+      <a href="mailto:contact@streetcatcreative.org">Contact</a>
+    </footer>
+  </div>
+  <script>
+    function readCode(search) {
+      var m = /[?&]code=([^&]*)/.exec(search || '');
+      if (!m) return null;
+      var c;
+      try { c = decodeURIComponent(m[1]).toUpperCase(); } catch (e) { return null; }
+      return /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/.test(c) ? c : null;
+    }
+    (function () {
+      var code = readCode(location.search);
+      if (code) {
+        document.getElementById('invite').hidden = false;
+        document.getElementById('code').textContent = code;
+        document.getElementById('open').href = 'mondayminute://join?code=' + code;
+        var btn = document.getElementById('copy');
+        btn.addEventListener('click', function () {
+          function done() { btn.textContent = 'Copied'; }
+          function fallback() {
+            var r = document.createRange();
+            r.selectNodeContents(document.getElementById('code'));
+            var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+            try { if (document.execCommand('copy')) done(); } catch (e) {}
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(done, fallback);
+          } else { fallback(); }
+        });
+      }
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/.test(ua);
+      if (!isIOS && !isAndroid) return;
+      var mine = document.getElementById(isIOS ? 'ios' : 'android');
+      var other = document.getElementById(isIOS ? 'android' : 'ios');
+      mine.classList.add('mine');
+      other.classList.add('other');
+      other.querySelector('h2').textContent += ' (on a different phone?)';
+      mine.parentNode.insertBefore(mine, mine.parentNode.firstChild);
+    })();
+  </script>
+</body>
+</html>
