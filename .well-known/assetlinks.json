@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.joebuckley.mondayminute",
+      "sha256_cert_fingerprints": [
+        "2C:50:02:00:A5:EB:00:D6:F2:45:87:8D:D7:67:87:6D:7C:3E:41:6C:EE:E9:83:02:8B:35:55:84:23:F3:3B:AC",
+        "3B:A6:30:D0:18:C4:8E:CB:C5:D3:E6:9B:DA:93:DE:90:D8:E9:66:B5:51:F5:61:C8:D2:CC:AB:34:0F:7D:BF:01",
+        "C5:F1:84:CF:CF:26:11:5C:49:C9:13:AE:5D:90:69:55:8F:51:B3:0B:C9:68:1E:1F:F8:C3:FA:35:AA:07:2B:91",
+        "82:61:87:FE:A0:C9:6C:A8:E7:68:17:4D:54:F6:80:07:32:F1:D0:92:81:CF:81:B4:23:81:BB:D4:11:69:13:CF"
+      ]
+    }
+  }
+]
