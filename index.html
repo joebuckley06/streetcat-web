@@ -4,51 +4,139 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>StreetCat Creative</title>
-  <meta name="description" content="A one-person indie studio building focused iOS games and tools.">
-  <meta name="theme-color" content="#0e1a14">
-  <link rel="stylesheet" href="/styles.css">
+  <meta name="description" content="Joe Buckley makes products with AI. Tiki-Tapa is a 3D soccer game with animal players. Nosh and Monday Minute are in beta.">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="preload" href="/fonts/fraunces-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/journal.css">
 </head>
-<body>
-  <div class="container">
-    <header class="header">
-      <h1 class="brand">StreetCat Creative</h1>
-      <p class="tagline">Indie iOS games &amp; tools</p>
-    </header>
+<body class="j-page">
 
-    <section class="section">
-      <p class="lede">
-        A one-person studio. Quietly building small, focused things for iPhone.
-      </p>
-    </section>
+  <header class="j-hero">
+    <img class="j-hero-img"
+         src="/img/places/coast-sunset-1600.webp"
+         srcset="/img/places/coast-sunset-800.webp 800w, /img/places/coast-sunset-1600.webp 1600w"
+         sizes="100vw"
+         alt="Sun setting over a rocky beach with sea stacks, Washington coast">
+  </header>
 
-    <section class="section">
-      <h2>Apps</h2>
+  <section class="j-intro">
+    <p class="j-kicker">StreetCat Creative</p>
+    <h1 class="j-h1">I make products with AI.</h1>
+    <p class="j-lede">Right now that's mostly Tiki-Tapa, a soccer game where the players are animals. A lion plays keeper. AI writes the code. I do everything else: the idea, the characters, the testing, and deciding when it's ready to ship.</p>
+    <nav aria-label="Sections">
+    <ul class="j-nav">
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#how-i-build">How I build</a></li>
+      <li><a href="/about/">About Joe</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    </nav>
+  </section>
 
-      <div class="card">
-        <h3>Tiki-Tapa: Tap Soccer 2026</h3>
-        <p class="meta">iOS · Coming soon</p>
-        <p>
-          A tactical tap-based soccer game. 48 national teams, 8v8 and 11v11,
-          single-player tournaments, and live head-to-head multiplayer with
-          friends or strangers.
-        </p>
-        <p>
-          <a href="/tikitapa/">More about Tiki-Tapa →</a>
-        </p>
+  <main>
+    <section class="j-section" id="apps">
+      <div class="j-head reveal">
+        <p class="j-kicker">StreetCat Creative</p>
+        <h2 class="j-h2">What I've made</h2>
+        <p class="j-sub">One game you can download today, and two apps in beta.</p>
+      </div>
+
+      <div class="j-cards">
+        <article class="j-card j-card--lead reveal">
+          <div>
+            <span class="j-badge">Live on the App Store</span>
+            <h3>Tiki-Tapa: Tap Soccer</h3>
+            <p>A 3D soccer game with animal players from 48 countries. Play a tournament called the Wild Cup, build your own club, or play real people online.</p>
+            <ul class="j-facts">
+              <li><b>9,000+</b>automated tests</li>
+              <li><b>48</b>nations</li>
+              <li><b>1</b>person, plus AI</li>
+            </ul>
+            <p>People pay for it and rate it 5 stars. Paying gets you style and convenience. It never makes your team stronger. Online ratings live on the server, so nobody can fake theirs.</p>
+            <p>I designed every character myself. I made the concepts in ChatGPT and Gemini, the 3D models in Meshy, and the animation in Mixamo.</p>
+            <div class="j-btns">
+              <a class="j-btn j-btn--solid" href="https://apps.apple.com/app/id6767858296">Get it on the App Store</a>
+              <a class="j-btn" href="/tikitapa/">More about Tiki-Tapa</a>
+            </div>
+          </div>
+          <div class="j-shots" role="region" tabindex="0" aria-label="Tiki-Tapa screenshots">
+            <img src="/img/apps/tt-pitch-800.webp" alt="Tiki-Tapa match in 3D: Argentina against Austria on a snowy mountain stadium pitch" loading="lazy">
+            <img src="/img/apps/tt-goal-800.webp" alt="Tiki-Tapa shot screen: a goal scored past an animal goalkeeper" loading="lazy">
+            <img src="/img/apps/tt-club-800.webp" alt="Tiki-Tapa club home: a goat captain in a barnyard stadium" loading="lazy">
+            <img src="/img/apps/tt-knockouts-800.webp" alt="Tiki-Tapa Wild Cup result: through to the knockouts" loading="lazy">
+          </div>
+        </article>
+
+        <article class="j-card reveal">
+          <div>
+            <span class="j-badge">In beta on TestFlight</span>
+            <h3>Nosh</h3>
+            <p>Log what you eat by talking. Say what you had, and Nosh works out the calories and protein. You can share meals with friends, and the nutrition tips come from published research.</p>
+          </div>
+          <div class="j-shots" role="region" tabindex="0" aria-label="Nosh screenshots">
+            <img src="/img/apps/nosh-today-800.webp" alt="Nosh Today screen: calories eaten against the daily goal, with protein, carbs, fat, fiber and water" loading="lazy">
+            <img src="/img/apps/nosh-plan-800.webp" alt="Nosh Eat screen: today's meal plan with calories and protein for each meal, and a box to ask what to eat" loading="lazy">
+          </div>
+        </article>
+
+        <article class="j-card reveal">
+          <div>
+            <span class="j-badge">Private beta</span>
+            <h3>Monday Minute</h3>
+            <p>Every Monday, everyone in a small group of friends records one short voice note. Only the group hears it.</p>
+          </div>
+          <div class="j-shots" role="region" tabindex="0" aria-label="Monday Minute screenshots">
+            <img src="/img/apps/mm-week-800.webp" alt="Monday Minute This week screen: today's prompt with a Record button, and the user's group" loading="lazy">
+            <img src="/img/apps/mm-group-800.webp" alt="Monday Minute group screen: this week's question and each member's voice note, with friends' faces and names blurred" loading="lazy">
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="section">
-      <h2>Contact</h2>
-      <p>
-        Press, support, business: <a href="mailto:contact@streetcatcreative.org">contact@streetcatcreative.org</a>
-      </p>
+    <section class="j-section" id="how-i-build">
+      <div class="j-head reveal">
+        <p class="j-kicker">Process</p>
+        <h2 class="j-h2">How I build</h2>
+        <p class="j-sub">AI writes the code. I decide what it should do, and I check that it works.</p>
+      </div>
+      <ol class="j-steps j-steps--5">
+        <li class="reveal"><b>1 · The idea</b>Every app starts with a problem or a question from my own life. Something I want solved for myself.</li>
+        <li class="reveal"><b>2 · Write it down</b>I write what the feature should do, who it's for, and what must never break.</li>
+        <li class="reveal"><b>3 · AI builds it</b>An AI coding tool makes a plan and builds it one step at a time. It writes the tests first.</li>
+        <li class="reveal"><b>4 · I play it</b>I try every build on my own phone. If it feels wrong, it goes back.</li>
+        <li class="reveal"><b>5 · Ship and watch</b>I decide when it ships. Then I look at how people actually use it.</li>
+      </ol>
+      <div class="j-lessons reveal">
+        <p><b>Clear instructions matter most.</b> AI builds what I describe. When something comes out wrong, it's usually because I was vague.</p>
+        <p><b>Tests let me go fast.</b> Every change has to pass the same checks, so I can trust a lot of new code.</p>
+        <p><b>The fun part is still mine.</b> AI can write the code. Deciding what's worth making, and whether it's any fun, is my job.</p>
+      </div>
     </section>
 
-    <footer class="footer">
-      © 2026 StreetCat Creative LLC ·
-      <a href="/tikitapa/privacy.html">Privacy</a>
-    </footer>
-  </div>
+    <section class="j-section" id="about">
+      <article class="j-card reveal">
+        <div>
+          <p class="j-kicker">Who's behind it</p>
+          <h3>Hi, I'm Joe</h3>
+          <p>I've worked in data since 2013: market forecasting, fintech, digital media and AWS. When I'm not at a screen, I'm usually outside.</p>
+          <div class="j-btns"><a class="j-btn" href="/about/">About me</a></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="j-section j-contact" id="contact">
+      <div class="j-head reveal">
+        <p class="j-kicker">Say hello</p>
+        <h2 class="j-h2">Contact</h2>
+        <p class="j-sub">Found a bug, have an idea, or want to talk about building with AI? Email me: <a href="mailto:contact@streetcatcreative.org">contact@streetcatcreative.org</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="j-footer">
+    © 2026 StreetCat Creative LLC · <a href="/tikitapa/">Tiki-Tapa</a> · <a href="/tikitapa/privacy.html">Privacy</a>
+  </footer>
+
+  <script src="/js/motion.js" defer></script>
 </body>
 </html>

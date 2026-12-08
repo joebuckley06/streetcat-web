@@ -3,3 +3,8 @@
 .vscode/
 node_modules/
 *.log
+.superpowers/
+__pycache__/
+
+# Internal planning docs stay local: the repo is public and Pages serves every tracked file.
+docs/
