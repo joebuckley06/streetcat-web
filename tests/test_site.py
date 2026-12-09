@@ -290,6 +290,14 @@ class OtherPages(unittest.TestCase):
         self.assertIn('<link rel="canonical" href="/#how-i-build">', html)
         self.assertIn('href="/#how-i-build"', html.split("<body", 1)[1])
 
+    def test_mondayminute_support_page(self):
+        html = read("mondayminute/support.html")
+        self.assertIn('href="/styles.css"', html)
+        self.assertIn('href="mailto:contact@streetcatcreative.org"', html)
+        self.assertIn('href="/mondayminute/privacy.html#delete"', html)
+        self.assertIn("<title>Support — Monday Minute</title>", html)
+        self.assertIn('href="/mondayminute/support.html"', read("mondayminute/privacy.html"))
+
     def test_privacy_pages_keep_old_styles(self):
         for rel in ["tikitapa/privacy.html", "mondayminute/privacy.html"]:
             self.assertIn('href="/styles.css"', read(rel), rel)
