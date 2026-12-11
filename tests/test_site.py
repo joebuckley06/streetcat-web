@@ -311,6 +311,14 @@ class OtherPages(unittest.TestCase):
             self.assertIn('href="/mondayminute/terms.html"', read(rel), rel)
         self.assertIn("Report", read("mondayminute/support.html"))
 
+    def test_mondayminute_privacy_covers_reports(self):
+        html = read("mondayminute/privacy.html")
+        self.assertIn("reports a memo, reply or profile", html)
+        self.assertIn("including any audio", html)
+        self.assertIn("<strong>StreetCat Creative</strong> reviews reports", html)
+        self.assertIn("as long as needed to handle the report and keep people safe", html)
+        self.assertIn("doesn&#39;t remove reports you made or reports about your content", html)
+
     def test_privacy_pages_keep_old_styles(self):
         for rel in ["tikitapa/privacy.html", "mondayminute/privacy.html"]:
             self.assertIn('href="/styles.css"', read(rel), rel)
