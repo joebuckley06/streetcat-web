@@ -298,6 +298,19 @@ class OtherPages(unittest.TestCase):
         self.assertIn("<title>Support — Monday Minute</title>", html)
         self.assertIn('href="/mondayminute/support.html"', read("mondayminute/privacy.html"))
 
+    def test_mondayminute_terms_page(self):
+        html = read("mondayminute/terms.html")
+        self.assertIn("<title>Terms of Use — Monday Minute</title>", html)
+        self.assertIn('href="/styles.css"', html)
+        self.assertIn("within 24 hours", html)
+        self.assertIn("zero tolerance", html.lower())
+        self.assertIn('href="mailto:contact@streetcatcreative.org"', html)
+        self.assertIn('href="/mondayminute/privacy.html', html)
+        self.assertIn('href="/mondayminute/support.html"', html)
+        for rel in ["mondayminute/support.html", "mondayminute/privacy.html"]:
+            self.assertIn('href="/mondayminute/terms.html"', read(rel), rel)
+        self.assertIn("Report", read("mondayminute/support.html"))
+
     def test_privacy_pages_keep_old_styles(self):
         for rel in ["tikitapa/privacy.html", "mondayminute/privacy.html"]:
             self.assertIn('href="/styles.css"', read(rel), rel)
