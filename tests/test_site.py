@@ -311,6 +311,19 @@ class OtherPages(unittest.TestCase):
             self.assertIn('href="/mondayminute/terms.html"', read(rel), rel)
         self.assertIn("Report", read("mondayminute/support.html"))
 
+    def test_mondayminute_child_safety_page(self):
+        html = read("mondayminute/child-safety.html")
+        self.assertIn("<title>Child Safety Standards — Monday Minute</title>", html)
+        self.assertIn('href="/styles.css"', html)
+        self.assertIn("child sexual abuse and exploitation (CSAE)", html)
+        self.assertIn("child sexual abuse material (CSAM)", html)
+        self.assertIn("National Center for Missing &amp; Exploited Children", html)
+        self.assertIn("report.cybertip.org", html)
+        self.assertIn("Report", html)
+        self.assertIn('href="mailto:contact@streetcatcreative.org"', html)
+        self.assertIn('href="/mondayminute/terms.html"', html)
+        self.assertIn('href="/mondayminute/child-safety.html"', read("mondayminute/terms.html"))
+
     def test_mondayminute_privacy_covers_reports(self):
         html = read("mondayminute/privacy.html")
         self.assertIn("reports a memo, reply or profile", html)
